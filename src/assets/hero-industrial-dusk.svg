@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs>
+    <linearGradient id="skyDusk" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#3E3B39"/>
+      <stop offset="35%" stop-color="#7D6B5D"/>
+      <stop offset="68%" stop-color="#B99173"/>
+      <stop offset="100%" stop-color="#8B6850"/>
+    </linearGradient>
+    <linearGradient id="dune1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A67E62"/>
+      <stop offset="100%" stop-color="#6F513D"/>
+    </linearGradient>
+    <linearGradient id="dune2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C89F7F"/>
+      <stop offset="100%" stop-color="#785842"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="820" fill="url(#skyDusk)"/>
+  <!-- Distant Industrial Ridge / Silhouettes -->
+  <path d="M0 360 Q280 280 580 340 T1120 310 T1440 350 L1440 820 L0 820 Z" fill="url(#dune1)" fill-opacity="0.65"/>
+  <!-- Industrial Facility Structures on Horizon -->
+  <g fill="#2A2420" fill-opacity="0.55">
+    <rect x="520" y="255" width="44" height="70" rx="2"/>
+    <rect x="572" y="220" width="18" height="105"/>
+    <rect x="600" y="242" width="68" height="83" rx="2"/>
+    <rect x="680" y="265" width="38" height="60"/>
+    <circle cx="634" cy="242" r="14"/>
+  </g>
+  <!-- Sweeping Foreground Slope -->
+  <path d="M0 490 Q360 390 740 465 T1440 420 L1440 820 L0 820 Z" fill="url(#dune2)" fill-opacity="0.85"/>
+  <path d="M0 640 Q420 550 880 620 T1440 580 L1440 820 L0 820 Z" fill="#5A4131" fill-opacity="0.55"/>
+</svg>
