@@ -1,19 +1,20 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
-import aboutOperatorImg from '../assets/about-operator.jpg';
-import portraitFounderImg from '../assets/portrait-founder.jpg';
-import portraitLeaderImg from '../assets/portrait-leader.jpg';
+import danielRobertsImg from '../assets/Daniel Roberts.png';
+import jamesMitchellImg from '../assets/James Mitchell.png';
+import michaelAndersonImg from '../assets/Michael Anderson.png';
+import oliviaThompsonImg from '../assets/Olivia Thompson.png';
+import sophiaWilliamsImg from '../assets/Sophia Williams.png';
 import { Container } from '../components/Container';
 import { TESTIMONIALS_DATA } from '../data/enterpriseData';
 
 const PORTRAITS = [
-  portraitLeaderImg,
-  portraitFounderImg,
-  aboutOperatorImg,
-  portraitFounderImg,
-  portraitLeaderImg,
-  aboutOperatorImg,
+  michaelAndersonImg,
+  sophiaWilliamsImg,
+  danielRobertsImg,
+  oliviaThompsonImg,
+  jamesMitchellImg,
 ];
 
 export const TestimonialsSection: React.FC = () => {

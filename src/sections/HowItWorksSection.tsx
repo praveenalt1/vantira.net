@@ -2,14 +2,22 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
-import { BarChart3, CalendarClock, ClipboardCheck, Database } from 'lucide-react';
+import analyzePerformanceIcon from '../assets/Analyze & Improve Performance.png';
+import monitorInspectIcon from '../assets/Monitor & Inspect Equipment.png';
+import planMaintenanceIcon from '../assets/Plan & Manage Maintenance.png';
+import registerAssetsIcon from '../assets/Register & Organize Assets.png';
 import { Container } from '../components/Container';
 import { SectionHeading } from '../components/SectionHeading';
 import { WORKFLOW_STEPS } from '../data/platformData';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const stepIcons = [Database, ClipboardCheck, CalendarClock, BarChart3];
+const stepIcons = [
+  registerAssetsIcon,
+  monitorInspectIcon,
+  planMaintenanceIcon,
+  analyzePerformanceIcon,
+];
 
 export const HowItWorksSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -85,7 +93,7 @@ export const HowItWorksSection: React.FC = () => {
         {/* Animated Horizontal Circular Medallions + Flowing Curved Dashed Arcs */}
         <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-6 pt-4">
           {WORKFLOW_STEPS.map((item, idx) => {
-            const Icon = stepIcons[idx % stepIcons.length];
+            const iconSrc = stepIcons[idx % stepIcons.length];
             const isActive = idx === activeStep;
             const isLast = idx === WORKFLOW_STEPS.length - 1;
             const curveDown = idx % 2 === 0;
@@ -161,7 +169,12 @@ export const HowItWorksSection: React.FC = () => {
                         : 'bg-sage-100/80 text-sage-700'
                         }`}
                     >
-                      <Icon className="h-6 w-6" />
+                      <img
+                        src={iconSrc}
+                        alt=""
+                        aria-hidden="true"
+                        className="h-7 w-7 object-contain"
+                      />
                     </motion.div>
                   </div>
                 </motion.div>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import aboutFacilityImg from '../assets/about-facility.jpg';
+import useCaseImg from '../assets/use case img.png';
 import { Card } from '../components/Card';
 import { Container } from '../components/Container';
 import { SectionHeading } from '../components/SectionHeading';
@@ -82,7 +82,7 @@ export const UseCasesSection: React.FC = () => {
           >
             <div className="group relative h-full min-h-[320px] rounded-2xl overflow-hidden border border-stone-200/90 shadow-glass bg-ink-900">
               <img
-                src={aboutFacilityImg}
+                src={useCaseImg}
                 alt="Industrial facility maintenance operations"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />

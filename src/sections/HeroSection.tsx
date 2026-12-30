@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import hero1Img from '../assets/hero-1.jpg';
-import hero2Img from '../assets/hero-2.jpg';
-import hero3Img from '../assets/hero-3.jpg';
-import hero4Img from '../assets/hero-4.jpg';
+import assetRegistryImg from '../assets/Asset registry.png';
+import failureTrackingImg from '../assets/Failure Tracking.png';
+import inspectionLogsImg from '../assets/Inspection logs.png';
+import pmSchedulesImg from '../assets/PM Schedules.png';
 import { Container } from '../components/Container';
 
 interface HeroSlide {
@@ -29,7 +29,7 @@ const HERO_SLIDES: HeroSlide[] = [
       'Monitor equipment conditions, identify potential failures, streamline maintenance schedules, and improve asset reliability with intelligent predictive maintenance insights.',
     cardSubtitle: 'Module 01 · Core',
     cardTitle: 'ASSET REGISTRY',
-    image: hero3Img,
+    image: assetRegistryImg,
     href: '#features',
   },
   {
@@ -41,7 +41,7 @@ const HERO_SLIDES: HeroSlide[] = [
       'Standardize routine equipment walkdowns with structured condition observations, severity classifications, and complete audit trails.',
     cardSubtitle: 'Module 02 · Condition',
     cardTitle: 'INSPECTION LOGS',
-    image: hero2Img,
+    image: inspectionLogsImg,
     href: '#demo',
   },
   {
@@ -53,7 +53,7 @@ const HERO_SLIDES: HeroSlide[] = [
       'Organize recurring maintenance intervals, dispatch corrective work orders, and eliminate missed PM cycles across every facility.',
     cardSubtitle: 'Module 03 · Planning',
     cardTitle: 'PM SCHEDULES',
-    image: hero1Img,
+    image: pmSchedulesImg,
     href: '#demo',
   },
   {
@@ -65,7 +65,7 @@ const HERO_SLIDES: HeroSlide[] = [
       'Document breakdowns, severity levels, and resolution statuses to uncover recurring bottlenecks and improve operational decisions.',
     cardSubtitle: 'Module 04 · Analytics',
     cardTitle: 'FAILURE TRACKING',
-    image: hero4Img,
+    image: failureTrackingImg,
     href: '#use-cases',
   },
 ];
@@ -100,11 +100,11 @@ export const HeroSection: React.FC = () => {
 
       {/* Atmospheric Dark-to-Warm Gradient Scrim for Text Legibility */}
       <div
-        className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/45"
+        className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-black/10"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/40"
+        className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/25"
         aria-hidden="true"
       />
 
@@ -180,10 +180,10 @@ export const HeroSection: React.FC = () => {
                     <img
                       src={slide.image}
                       alt={slide.cardTitle}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     />
                     <div
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/15"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
                       aria-hidden="true"
                     />
 

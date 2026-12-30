@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Compass, Eye, Target } from 'lucide-react';
-import aboutFacilityImg from '../assets/about-facility.jpg';
-import aboutOperatorImg from '../assets/about-operator.jpg';
+import aboutFacilityImg from '../assets/about img 2.png';
+import aboutOperatorImg from '../assets/about.png';
 import { Container } from '../components/Container';
 import { COMPANY_INFO } from '../data/enterpriseData';
 

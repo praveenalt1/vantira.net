@@ -1,9 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import portraitFounderImg from '../assets/portrait-founder.jpg';
-import portraitLeaderImg from '../assets/portrait-leader.jpg';
+import davidOkaforImg from '../assets/David Okafor.png';
+import elenaRostovaImg from '../assets/Elena Rostova.png';
+import sarahChenImg from '../assets/Sarah Chen.png';
+import tharunikaSivapalanImg from '../assets/Tharunika Sivapalan.png';
 import { Container } from '../components/Container';
 import { TEAM_MEMBERS } from '../data/enterpriseData';
+
+const TEAM_PORTRAITS: Record<string, string> = {
+  'tharunika-sivapalan': tharunikaSivapalanImg,
+  'elena-rostova': elenaRostovaImg,
+  'david-okafor': davidOkaforImg,
+  'sarah-chen': sarahChenImg,
+};
 
 export const TeamSection: React.FC = () => {
   return (
@@ -52,7 +61,7 @@ export const TeamSection: React.FC = () => {
               {/* Portrait Image Frame */}
               <div className="aspect-[4/3.6] bg-alabaster-200 overflow-hidden relative">
                 <img
-                  src={idx === 0 || idx === 1 || idx === 3 ? portraitFounderImg : portraitLeaderImg}
+                  src={TEAM_PORTRAITS[member.id]}
                   alt={`${member.name} — ${member.role}`}
                   className="w-full h-full object-cover object-top"
                 />
