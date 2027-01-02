@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import faviconImg from '../assets/Favicon.png';
 import vantiraLogo from '../assets/Vantira Logo.png';
 
@@ -27,9 +28,12 @@ export const Logo: React.FC<LogoProps> = ({
   className = '',
   showSubtitle = false,
 }) => {
+  const { pathname } = useLocation();
+  const homeHref = pathname.replace(/\/+$/, '') === '/product' ? '/#hero' : '#hero';
+
   return (
     <a
-      href="#hero"
+      href={homeHref}
       className={`inline-flex items-center shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-limevolt-400 rounded-lg ${className}`}
       aria-label="Vantira Home"
     >

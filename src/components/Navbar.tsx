@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
 import { NAV_ITEMS } from '../data/navigation';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useScrollPosition } from '../hooks/useScrollProgress';
@@ -8,15 +9,59 @@ import { Container } from './Container';
 import { Logo } from './Logo';
 
 const SECTION_IDS = ['hero', ...NAV_ITEMS.map((item) => item.id)];
+const PRODUCT_SECTION_IDS = ['product-overview', 'core-modules', 'workspace-preview'];
+const PRODUCT_NAV_TARGETS: Record<string, string> = {
+  about: 'product-overview',
+  features: 'core-modules',
+  demo: 'workspace-preview',
+  pricing: 'pricing',
+  contact: 'contact',
+};
 
 export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const activeId = useActiveSection(SECTION_IDS);
+  const { pathname } = useLocation();
+  const isProductPage = pathname.replace(/\/+$/, '') === '/product';
+  const activeId = useActiveSection(isProductPage ? PRODUCT_SECTION_IDS : SECTION_IDS);
   const scrollY = useScrollPosition();
   const isScrolledPastHero = scrollY > 560;
 
+  const getNavHref = (id: string) => {
+    if (!isProductPage) return `#${id}`;
+    const target = PRODUCT_NAV_TARGETS[id] ?? id;
+    return target === 'pricing' || target === 'contact' ? `/#${target}` : `#${target}`;
+  };
+
   const handleLinkClick = () => {
     setMobileOpen(false);
+  };
+
+  const handleProductNavClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    id: string,
+  ) => {
+    if (!isProductPage) {
+      handleLinkClick();
+      return;
+    }
+
+    const targetId = PRODUCT_NAV_TARGETS[id] ?? id;
+    if (targetId === 'pricing' || targetId === 'contact') {
+      handleLinkClick();
+      return;
+    }
+
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
+    event.preventDefault();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({
+      behavior: reducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
+    window.history.replaceState(null, '', `#${targetId}`);
+    handleLinkClick();
   };
 
   return (
@@ -54,11 +99,14 @@ export const Navbar: React.FC = () => {
           <div className="flex items-center gap-6">
             <div className="hidden lg:flex items-center gap-5">
               {NAV_ITEMS.map((item) => {
-                const isActive = activeId === item.id;
+                const isActive = isProductPage
+                  ? activeId === PRODUCT_NAV_TARGETS[item.id]
+                  : activeId === item.id;
                 return (
                   <a
                     key={item.id}
-                    href={`#${item.id}`}
+                    href={getNavHref(item.id)}
+                    onClick={(event) => handleProductNavClick(event, item.id)}
                     className={`relative py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors whitespace-nowrap ${
                       isActive
                         ? 'text-white'
@@ -80,7 +128,7 @@ export const Navbar: React.FC = () => {
             {/* Product Page CTA Button */}
             <div className="hidden sm:flex items-center pl-3 border-l border-white/20">
               <a
-                href="#features"
+                href="/product"
                 className="inline-flex items-center gap-1.5 rounded-full bg-limevolt-400 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-900 hover:bg-limevolt-300 transition-colors shadow-sm"
               >
                 <span>Product</span>
@@ -118,12 +166,14 @@ export const Navbar: React.FC = () => {
           >
             <Container className="py-4 space-y-1">
               {NAV_ITEMS.map((item) => {
-                const isActive = activeId === item.id;
+                const isActive = isProductPage
+                  ? activeId === PRODUCT_NAV_TARGETS[item.id]
+                  : activeId === item.id;
                 return (
                   <a
                     key={item.id}
-                    href={`#${item.id}`}
-                    onClick={handleLinkClick}
+                    href={getNavHref(item.id)}
+                    onClick={(event) => handleProductNavClick(event, item.id)}
                     className={`block px-3.5 py-2.5 text-xs font-medium uppercase tracking-wider rounded-lg transition-colors ${
                       isActive
                         ? 'text-limevolt-400 bg-white/10'
@@ -136,7 +186,7 @@ export const Navbar: React.FC = () => {
               })}
               <div className="pt-3 border-t border-stone-800">
                 <a
-                  href="#contact"
+                  href={getNavHref('contact')}
                   onClick={handleLinkClick}
                   className="block text-center py-2.5 rounded-full bg-limevolt-400 hover:bg-limevolt-300 text-ink-900 text-xs font-semibold uppercase tracking-wider transition-colors"
                 >
