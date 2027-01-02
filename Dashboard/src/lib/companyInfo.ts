@@ -1,0 +1,21 @@
+export const COMPANY_INFO = {
+  brandName: 'Vantira',
+  niche: 'AI Predictive Maintenance & Equipment Failure Intelligence Platform',
+  industry: 'AI + IoT / Asset Intelligence',
+  founder: 'Tharunika Sivapalan',
+  foundedDate: '19 September 2023',
+  website: 'https://vantira.net',
+  slEntity: 'Vantira Technologies (Private) Limited',
+  slAddress: 'Level 12, One Galle Face Tower, 1A Centre Road, Colombo 00200, Sri Lanka',
+  slPhone: '+94 77 608 3621',
+  usaEntity: 'Vantira Technologies, Inc.',
+  usaAddress: '595 Pacific Ave, 4th Floor, San Francisco, CA 94133, USA',
+  usaPhone: '+1 415-684-7471',
+  mvpTimeline: '7 Working Days',
+  targetUsers: [
+    'Maintenance Managers',
+    'Reliability Engineers',
+    'Plant Operators',
+    'Industrial Operations Teams',
+  ],
+} as const;

@@ -1,0 +1,6 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{scroll-behavior:smooth}body{@apply bg-concrete text-ink font-sans antialiased}
+h1,h2,h3{@apply font-display tracking-tight}
+.grid-bg{background-image:linear-gradient(rgba(16,32,46,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(16,32,46,.06) 1px,transparent 1px);background-size:32px 32px}
+:focus-visible{outline:2px solid #0E7C7B;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
