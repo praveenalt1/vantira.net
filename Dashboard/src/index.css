@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #efefed;
+    color: #1c1d1b;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #e5e5e1;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c2c2ba;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9ed428;
+  }
+}
+
+@layer components {
+  .v-card {
+    @apply bg-white border border-alabaster-300/80 rounded-2xl shadow-card;
+  }
+
+  .v-input {
+    @apply w-full rounded-xl border border-alabaster-300 bg-alabaster-50 px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-500/80 transition focus:border-limevolt-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-limevolt-400/35;
+  }
+
+  .v-label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-ink-600 mb-1.5;
+  }
+
+  .v-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-limevolt-400 px-4 py-2.5 text-sm font-semibold text-ink-950 transition hover:bg-limevolt-300 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-limevolt-400/60 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .v-btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-ink-800 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-ink-900/40 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .v-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-alabaster-300 bg-white px-4 py-2.5 text-sm font-medium text-ink-900 transition hover:bg-alabaster-50 hover:border-ink-500/40 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-limevolt-400/40 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .v-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-red-500/40 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgba(184, 233, 62, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(184, 233, 62, 0.06) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.25s ease-out forwards;
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
