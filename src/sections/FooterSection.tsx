@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { Container } from '../components/Container';
 import { Logo } from '../components/Logo';
 import { COMPANY_INFO } from '../data/enterpriseData';
@@ -11,6 +12,9 @@ interface FooterSectionProps {
 export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenLegal }) => {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const { pathname } = useLocation();
+  const getSectionHref = (id: string) =>
+    pathname.replace(/\/+$/, '') === '/product' ? `/#${id}` : `#${id}`;
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,10 +74,10 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenLegal }) => 
               Product
             </h3>
             <ul className="space-y-2 text-xs text-stone-400">
-              <li><a href="#features" className="hover:text-limevolt-400">Features</a></li>
-              <li><a href="#demo" className="hover:text-limevolt-400">Interactive Demo</a></li>
-              <li><a href="#pricing" className="hover:text-limevolt-400">Pricing</a></li>
-              <li><a href="#faq" className="hover:text-limevolt-400">FAQ</a></li>
+              <li><a href={getSectionHref('features')} className="hover:text-limevolt-400">Features</a></li>
+              <li><a href={getSectionHref('demo')} className="hover:text-limevolt-400">Interactive Demo</a></li>
+              <li><a href={getSectionHref('pricing')} className="hover:text-limevolt-400">Pricing</a></li>
+              <li><a href={getSectionHref('faq')} className="hover:text-limevolt-400">FAQ</a></li>
             </ul>
           </div>
 
@@ -83,10 +87,10 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenLegal }) => 
               Company
             </h3>
             <ul className="space-y-2 text-xs text-stone-400">
-              <li><a href="#about" className="hover:text-limevolt-400">About Us</a></li>
-              <li><a href="#team" className="hover:text-limevolt-400">Leadership</a></li>
-              <li><a href="#testimonials" className="hover:text-limevolt-400">Testimonials</a></li>
-              <li><a href="#contact" className="hover:text-limevolt-400">Contact</a></li>
+              <li><a href={getSectionHref('about')} className="hover:text-limevolt-400">About Us</a></li>
+              <li><a href={getSectionHref('team')} className="hover:text-limevolt-400">Leadership</a></li>
+              <li><a href={getSectionHref('testimonials')} className="hover:text-limevolt-400">Testimonials</a></li>
+              <li><a href={getSectionHref('contact')} className="hover:text-limevolt-400">Contact</a></li>
             </ul>
           </div>
 
@@ -138,7 +142,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenLegal }) => 
               ].map((social) => (
                 <a
                   key={social.label}
-                  href="#contact"
+                  href={getSectionHref('contact')}
                   aria-label={social.label}
                   title={social.label}
                   className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-stone-700 bg-ink-800 text-stone-400 hover:text-limevolt-400 hover:border-limevolt-400 transition-colors"

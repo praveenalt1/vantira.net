@@ -1,9 +1,10 @@
-import React, { useRef, useState } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { BackToTop } from './components/BackToTop';
 import { LegalModal } from './components/LegalModal';
 import { Navbar } from './components/Navbar';
 import { PageLoader } from './components/PageLoader';
+import { ProductPage } from './pages/ProductPage';
 import { useGsapScrollAnimations } from './hooks/useGsapScrollAnimations';
 import { AboutSection } from './sections/AboutSection';
 import { ContactSection } from './sections/ContactSection';
@@ -21,10 +22,22 @@ import { UseCasesSection } from './sections/UseCasesSection';
 
 const LandingPage: React.FC = () => {
   const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
+  const location = useLocation();
   const pageRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
 
   useGsapScrollAnimations(pageRef, progressRef);
+
+  useEffect(() => {
+    if (!location.hash) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      const target = document.getElementById(location.hash.slice(1));
+      target?.scrollIntoView({ behavior: 'auto', block: 'start' });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.hash]);
 
   return (
     <div ref={pageRef} className="min-h-screen bg-alabaster-100 text-ink-900 flex flex-col">
@@ -64,6 +77,7 @@ export function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/product" element={<ProductPage />} />
         <Route path="*" element={<LandingPage />} />
       </Routes>
     </BrowserRouter>
